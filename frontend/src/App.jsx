@@ -33,17 +33,20 @@ function App() {
     setMessages(prev => [...prev, { role: 'user', content: userMessage }])
 
     try {
-      const response = await fetch("https://ai-powered-resume-builder-3l98.onrender.com/chat", ...)
-      , {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: userMessage,
-          session_id: sessionIdRef.current
-        }),
-      })
+      const response = await fetch(
+        "https://ai-powered-resume-builder-3l98.onrender.com/chat",
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: userMessage,
+            session_id: sessionIdRef.current
+          }),
+        }
+      )
+      
 
       if (!response.ok) {
         throw new Error('Failed to send message')
