@@ -33,7 +33,8 @@ function App() {
     setMessages(prev => [...prev, { role: 'user', content: userMessage }])
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
+      const response = await fetch("https://ai-powered-resume-builder-3l98.onrender.com/chat", ...)
+      , {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

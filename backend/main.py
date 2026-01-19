@@ -17,11 +17,12 @@ app = FastAPI(title="Learning Assistant API", version="1.0.0")
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],  # Vite default port
+    allow_origins=["*"],  # allow all (fix mobile + deployment issues)
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # Initialize workflow
 workflow_manager = LearningAssistantWorkflow()
